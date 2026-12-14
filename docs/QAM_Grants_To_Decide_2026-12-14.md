@@ -11,4 +11,4 @@ These four grants were on the old Command Center but are not yet in QAM Studio's
 
 Source: Airtable Funding table, https://airtable.com/appPeWDhXHErd70GJ/tbl6SYnqI4FSrW3LR
 
-Also noticed: there are two contacts named Annie Wang in Airtable. One is at MASS Design Group and the other is a graphic designer with a different email. They are likely two different people, so I did not merge them.
+Also: Airtable has two contacts for Annie Wang. One lists her at MASS Design Group and the other as a graphic designer with a different email. Sean confirmed Dec 14 that they are the same person: she left MASS and now works on her own. Merge the two records, keep her current email as the main one, and drop the MASS affiliation (or note it as past).
