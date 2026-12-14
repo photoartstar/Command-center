@@ -349,46 +349,6 @@ details.why .mine{font-style:italic}
       </div>
     </section>
 
-    <section class="view" data-route="qam" hidden>
-      <div class="ahead"><div class="big" style="background:var(--qam);color:var(--c-blush)">λ</div><div><h1>QAM</h1><p>Leads, follow-ups and the road to spring</p></div></div>
-      <div class="sec">
-        <div class="sec-h"><h2>Now to spring</h2><span class="meta">tap a milestone</span></div>
-        <div class="tl-wrap" id="tl-scroll"><div class="tl" id="tl"></div></div>
-        <div class="panel"><div id="tl-detail" class="empty">Tap a milestone for details.</div><div class="tray" id="tl-tray"></div></div>
-      </div>
-      <div class="tabs" role="tablist" id="qam-tabs">
-        <button class="tab" role="tab" data-tab="leads" aria-selected="true">Leads</button>
-        <button class="tab" role="tab" data-tab="thursday" aria-selected="false">For Thursday</button>
-        <button class="tab" role="tab" data-tab="stalled" aria-selected="false">Warm, stalled</button>
-        <button class="tab" role="tab" data-tab="apps" aria-selected="false">Applications</button>
-        <button class="tab" role="tab" data-tab="renew" aria-selected="false">Renewals</button>
-        <button class="tab" role="tab" data-tab="social" aria-selected="false">Social</button>
-        <button class="tab" role="tab" data-tab="team" aria-selected="false">Team</button>
-        <button class="tab" role="tab" data-tab="items" aria-selected="false">Open items</button>
-      </div>
-      <div class="sec" data-pane="leads">
-        <input class="filter" id="lead-q" type="search" placeholder="Search people, orgs, keywords">
-        <div class="panel" id="leads"></div>
-      </div>
-      <div class="sec" data-pane="thursday" hidden>
-        <div class="sec-h"><h2 id="thu-h">For Thursday</h2><span class="meta">team meeting</span></div>
-        <div class="panel">
-          <form class="adder" id="thu-form"><input type="text" id="thu-text" placeholder="Something to raise at the meeting" aria-label="Thursday item"><button class="pbtn" type="submit">Add</button></form>
-          <div id="thursday"></div>
-          <div class="note">Each item is also written into the running agenda under that week, in "Sean's things to talk about".</div>
-        </div>
-      </div>
-      <div class="sec" data-pane="stalled" hidden><div class="panel" id="stalled"></div></div>
-      <div class="sec" data-pane="apps" hidden><div class="panel" id="apps"></div></div>
-      <div class="sec" data-pane="renew" hidden><div class="panel" id="renew"></div></div>
-      <div class="sec" data-pane="social" hidden>
-        <div class="sec-h"><h2>Next 14 days</h2><a class="more" href="https://docs.google.com/document/d/11EWbX-JTzrZ3rWBoyiDuM4Szofrc4fuhM8ZUhgZPHDM/edit" target="_blank" rel="noopener">Strategy ↗</a></div>
-        <div class="panel" id="social"></div>
-      </div>
-      <div class="sec" data-pane="team" hidden><input class="filter" id="team-q" type="search" placeholder="Search everyone in the people wiki: name, email, org, keywords"><div class="panel" id="team"></div></div>
-      <div class="sec" data-pane="items" hidden><div class="panel" id="qam-items"></div></div>
-    </section>
-
     <section class="view" data-route="practice" hidden>
       <div class="ahead"><div class="big" style="background:var(--prac);color:var(--c-blush)">✦</div><div><h1>My Practice</h1><p>Big goals and the moves that get there</p></div></div>
       <div class="sec"><div class="sec-h"><h2>Big Goals</h2></div><div class="goals" id="goals"></div></div>
@@ -425,23 +385,6 @@ details.why .mine{font-style:italic}
       <div class="sec" data-pane="interfolio" hidden><div class="panel" id="interfolio"></div></div>
     </section>
 
-    <section class="view" data-route="money" hidden>
-      <div class="ahead"><div class="big" style="background:var(--money);color:var(--c-blush)">$</div><div><h1>Money</h1><p>On track means a positive bank balance and every card statement paid on time</p></div><button class="pbtn" type="button" id="go-reimb" style="margin-left:auto">Reimbursement</button></div>
-      <div class="tiles" id="m-tiles"></div>
-      <div class="tabs" role="tablist" id="money-tabs">
-        <button class="tab" role="tab" data-tab="sort" aria-selected="true">Sort</button>
-        <button class="tab" role="tab" data-tab="reimb" aria-selected="false">Reimbursements</button>
-        <button class="tab" role="tab" data-tab="owed" aria-selected="false">Owed to you</button>
-        <button class="tab" role="tab" data-tab="invoice" aria-selected="false">Invoice</button>
-        <button class="tab" role="tab" data-tab="bills" aria-selected="false">Bills</button>
-      </div>
-      <div class="sec" data-pane="sort"><div class="panel" id="charges"></div></div>
-      <div class="sec" data-pane="reimb" hidden><div class="panel" id="reimb"></div></div>
-      <div class="sec" data-pane="owed" hidden><div class="panel" id="owed"></div></div>
-      <div class="sec" data-pane="invoice" hidden><div class="panel" id="invoice"></div></div>
-      <div class="sec" data-pane="bills" hidden><div class="panel" id="money-items"></div></div>
-    </section>
-
     <section class="view" data-route="personal" hidden>
       <div class="ahead"><div class="big" style="background:var(--pers);color:var(--c-finn)">♥</div><div><h1>Personal</h1><p>Tasks only. No numbers, passwords or medical details here.</p></div></div>
       <div class="panel" id="personal-items"></div>
@@ -459,13 +402,13 @@ const F = {
   s:{post:"fld68LAMAkL1dHzyO",date:"fldbEip1o5NYOZXMU",status:"fldQiyGlvX9tCXPJ5",format:"fldoqaL8uwMDXVmFl",caption:"fldBswNdGTTtaS0kk",why:"fldWcnDM0xL5vJUD7",folder:"fld7Wpj1cEfsyAavx",follow:"fldGYn5qc2ou055xT",tag:"fldBif8N9exojb3W4",collab:"fld8hmdVdFhkYLRRB",mok:"fldV2tYFcd6KFll6I",mnotes:"fldDVnmBCbyvCvkZE",seanOn:"fldPwgTpMQrOxjLUW"}
 };
 const AREAS = [
-  {k:"qam",name:"QAM",glyph:"λ",color:"var(--qam)",fg:"var(--c-blush)"},
   {k:"practice",name:"My Practice",glyph:"✦",color:"var(--prac)",fg:"var(--c-blush)"},
   {k:"teaching",name:"Teaching and NYU",glyph:"✎",color:"var(--teach)",fg:"var(--c-finn)"},
-  {k:"money",name:"Money",glyph:"$",color:"var(--money)",fg:"var(--c-blush)"},
   {k:"personal",name:"Personal",glyph:"♥",color:"var(--pers)",fg:"var(--c-finn)"}
 ];
-const ROUTES = ["deck","qam","practice","teaching","money","personal"];
+const ROUTES = ["deck","practice","teaching","personal"];
+/* Dec 14 2026: QAM and money moved to their own trackers (QAM Studio and the finance tracker). Their old items stay in the store, hidden here. */
+const GONE_AREAS = new Set(["qam","money"]);
 const STAGES = [["prospect","Prospect"],["drafting","Drafting"],["submitted","Applied"],["won","Awarded"],["lost","Not awarded"],["passed","Not a fit"],["later","Next year"]];
 const NEW_CHAT = "https://claude.ai/new?q=";
 const SVG = {
@@ -601,7 +544,7 @@ function renderDeck(){
       ${top.length? top.map(it=>`<div class="mini"><span>${esc(it.title)}</span><span class="d">${esc(whenLabel(it.due||it.surface))}</span></div>`).join("") : `<div class="mini" style="color:var(--muted)"><span>All clear</span></div>`}
     </a>`;}).join("");
   const w = S.waiting.filter(x=>!hiddenByState(x.id)).sort((a,b)=>(a.sent||"").localeCompare(b.sent||""))
-    .map(x=>({id:x.id,area:x.area||"qam",kind:"followup",title:x.title||("Waiting on "+(x.who||"a reply")),who:x.who,
+    .map(x=>({id:x.id,area:x.area,kind:"followup",title:x.title||("Waiting on "+(x.who||"a reply")),who:x.who,
       note:[x.sent?`sent ${Math.abs(daysUntil(x.sent))}d ago`:"",x.what||""].filter(Boolean).join(" · "),src:x.url?{url:x.url,label:"Thread"}:null}));
   document.getElementById("wait-n").textContent = w.length? w.length+" open" : "";
   listInto(document.getElementById("waiting"), w, "No one owes you a reply right now.");
@@ -1548,12 +1491,12 @@ function renderPersonal(){
   }).join("");
 }
 
-const SOURCES=[["gmail","Gmail",15],["nyu","NYU mail",15],["brightspace","Brightspace",30],["calendar","Calendar",15],["zoho","Zoho",30],["airtable","Airtable",30],["meta","Instagram",30*24]];
+const SOURCES=[["gmail","Gmail",15],["nyu","NYU mail",15],["brightspace","Brightspace",30],["calendar","Calendar",15],["meta","Instagram",30*24]];
 const KNOWN_GAPS=/^(zoho bills|brightspace)$/i;
 function renderHealth(){
   const el=document.getElementById("health"); if(!el) return; const src=(S.status&&S.status.sources)||{};
   const fmt=ms=>new Date(ms).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"});
-  const live={zoho:S.errors.bank||S.errors.txns||S.errors.invoices, airtable:S.errors.people||S.errors.funding||S.errors.social};
+  const live={};
   const chips=SOURCES.map(([k,label,hrs])=>{ const s=src[k]||null, err=live[k]?(live[k].code||"error"):(s&&s.ok===false?(s.err||"failed"):null);
     const stale=s&&s.ts&&(Date.now()-s.ts)>hrs*3600e3; let cls="ok", txt;
     if(err){ cls="bad"; txt=label+": "+(/reauth|expired|login/i.test(err)?"login expired":"sync failed"); }
@@ -1574,9 +1517,8 @@ function renderSync(){
 }
 function renderAll(){
   document.getElementById("today").textContent=TODAY().toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
-  renderChips(); renderDeck(); renderTimeline(); renderLeads(); renderTeam(); renderStalled(); renderRenewals(); renderApps(); renderSocial(); renderThursday();
-  listInto(document.getElementById("qam-items"), openItems("qam"), "No open QAM items.");
-  renderPracticeLists(); renderTeaching(); renderMoney(); renderPersonal(); renderSync();
+  renderChips(); renderDeck();
+  renderPracticeLists(); renderTeaching(); renderPersonal(); renderSync();
   document.getElementById("undo").disabled=!S.undo.length;
 }
 
@@ -1796,8 +1738,8 @@ document.addEventListener("input", e=>{ if(ivInput(e)) return;
   if(e.target.dataset&&e.target.dataset.pkq!==undefined){ CH.pick={...CH.pick,q:e.target.value}; const pos=e.target.selectionStart, id=e.target.dataset.pkq; e.target.blur(); renderCharges(); const n=document.querySelector(`[data-pkq="${id}"]`); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(_){} } return; } if(e.target.id==="ch-q"){ CH.q=e.target.value; const pos=e.target.selectionStart; renderCharges(); const n=document.getElementById("ch-q"); n.focus(); try{n.setSelectionRange(pos,pos);}catch(_){} } });
 document.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("person")){ e.preventDefault(); e.target.classList.toggle("open"); }});
 document.getElementById("undo").addEventListener("click", undoLast);
-document.getElementById("lead-q").addEventListener("input", renderLeads);
-document.getElementById("team-q").addEventListener("input", renderTeam);
+document.getElementById("lead-q")?.addEventListener("input", renderLeads);
+document.getElementById("team-q")?.addEventListener("input", renderTeam);
 
 async function attendanceGo(){
   const el=document.getElementById("attend"), absent=[...el.querySelectorAll('input[name="absent"]:checked')].map(i=>i.value);
@@ -1815,7 +1757,7 @@ document.getElementById("quick-form").addEventListener("submit", async e=>{
   const due=document.getElementById("quick-date").value||null;
   if(await addDoc("items/manual-"+Date.now(),{area:document.getElementById("quick-area").value,kind:"task",title,due,surface:due?null:ymd(TODAY()),manual:true,updated:ymd(TODAY())},title,"Added")){ t.value=""; document.getElementById("quick-date").value=""; }
 });
-document.getElementById("thu-form").addEventListener("submit", async e=>{
+document.getElementById("thu-form")?.addEventListener("submit", async e=>{
   e.preventDefault(); const t=document.getElementById("thu-text"), text=t.value.trim(); if(!text) return;
   if(await addDoc("thursday/t"+Date.now(),{meeting:ymd(meetingThursday()),text,added:Date.now(),done:false,inAgenda:false},text,"Added for Thursday")) t.value="";
 });
@@ -1900,7 +1842,9 @@ function sub(path,key,opts={}){
   let q=db.collection(path); if(opts.order) q=q.orderBy(opts.order,opts.dir||"asc"); if(opts.limit) q=q.limit(opts.limit);
   const timer=setTimeout(()=>{ if(!S.loaded[key]) document.getElementById("synctext").textContent="The store isn't answering yet. Data may be missing."; },10000);
   q.onSnapshot(snap=>{
-    const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    let rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(key==="items") rows=rows.filter(r=>!GONE_AREAS.has(r.area));
+    if(key==="waiting") rows=rows.filter(r=>r.area&&!GONE_AREAS.has(r.area));
     if(key==="state"||key==="pipeline"||key==="sort"||key==="chlook"){ S[key]={}; rows.forEach(r=>S[key][r.id]=r); } else S[key]=rows;
     if(!snap.metadata.fromCache){ S.loaded[key]=true; clearTimeout(timer); }
     scheduleRender();
@@ -1911,8 +1855,8 @@ function subDoc(path,key){ db.doc(path).onSnapshot(d=>{ S[key]=d.exists?d.data()
 
 (async function boot(){
   document.getElementById("quick-area").innerHTML = AREAS.map(a=>`<option value="${a.k}">${esc(a.name)}</option>`).join("");
-  ["qam-tabs","prac-tabs","teach-tabs","money-tabs"].forEach(wireTabs);
-  document.getElementById("money-tabs").addEventListener("click",e=>{ if(e.target.closest('[data-tab="invoice"]')) ivLoadContacts(); }); route(); renderAll();
+  ["prac-tabs","teach-tabs"].forEach(wireTabs);
+  route(); renderAll();
   const c=window.claude; if(!c||!c.use){ renderSync(); return; }
   [db,mcp,sample,dict]=await Promise.all(["db","mcp","sample","dictation"].map(n=>c.use(n).catch(()=>null)));
   if(db){
@@ -1928,6 +1872,6 @@ function subDoc(path,key){ db.doc(path).onSnapshot(d=>{ S[key]=d.exists?d.data()
     dict.onState(({state})=>{ mic.classList.toggle("live",state==="listening"); });
     mic.addEventListener("click",()=>{ if(mic.classList.contains("live")){ dict.stop().catch(()=>{}); return; } base=ta.value.trim(); dict.start().catch(err=>{ if(err&&err.code==="not_granted") mic.hidden=true; }); });
   }
-  renderAll(); loadAirtable(false); loadZoho(false);
+  renderAll();
 })();
 </script>

@@ -9,6 +9,16 @@ Status: LIVE since Nov 15 evening. Fast scan 6:41am, 12:41pm, 5:41pm ET; morning
 - Old page: https://claude.ai/artifact/XfLznGMXYLP4jjL4FoknxM
 - Scheduled tasks: fast trig_017uzRrntWmguaaJa5hDP7SS, morning trig_01YFxWSqykyUZrhVbiru1pqS, Sunday trig_017nsA9wX4UggRucTTtvVK95. Their prompts carry the newest rules and override command-center-scan.md where they differ.
 
+## Scope change, Dec 14 2026
+
+Sean moved QAM to its own tracker (QAM Studio, https://claude.ai/artifact/N1QX7xs7G6KZPgd3yQ4Wv9) and money to a separate finance tracker. This page now covers only My Practice, Teaching and NYU, and Personal.
+
+- The QAM and Money views are gone from the page. Their old items stay in the store with area `qam` or `money`, and the page hides them (`GONE_AREAS`). Waiting rows with no area, or with a QAM or money area, are hidden too.
+- The page no longer calls Airtable or Zoho. Its connector access is only Claude Code Remote `fire_trigger` (the Refresh button and Ask buttons). The old Airtable and Zoho functions are still in the file but nothing calls them.
+- The health row shows Gmail, NYU mail, Brightspace, Calendar and Instagram.
+- Scans: see scans/command-center-scan.md (Drive copy 1yamaEhs7Pvva5lP0YFtd7i3aNZ7dvv1f) and scans/browser-pass.md. No scan reads Airtable or Zoho. The browser pass still logs QAM history from NYU mail to the QAM Studio backup sheet, because Studio cannot read NYU mail.
+- What was open at the move: docs/handoff-qam-and-finances-2026-12-14.md.
+
 How it works: the page keeps items, check-offs, snoozes, dismissals, the undo log, timeline, goals, CV suggestions, briefings, money sorting and reimbursements in its own store (owner only). Scans write that store with the ArtifactData tool. Airtable "QAM Team Tracker (trial)" (appPeWDhXHErd70GJ) is the only copy of shared QAM data (Contacts, Funding, Social Posts, Tasks). Zoho Books (org 919433010) is read live; the page writes to Zoho only when Sean taps, plus auto-match.
 
 ## Standing decisions (rounds 2 to 4, Nov 15)
