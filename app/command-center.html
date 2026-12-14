@@ -319,6 +319,10 @@ details.why .mine{font-style:italic}
         <div class="sec-h"><h2>On Deck</h2><span class="meta" id="deck-n"></span></div>
         <div class="panel" id="deck-list"></div>
       </div>
+      <div class="sec" id="grants-sec" hidden>
+        <div class="sec-h"><h2>Grants to apply for</h2><span class="meta" id="grants-n"></span></div>
+        <div class="panel" id="deck-grants"></div>
+      </div>
       <div class="sec" id="asks-sec" hidden>
         <div class="sec-h"><h2>Claude is on it</h2><span class="meta" id="asks-n"></span></div>
         <div class="panel" id="asks"></div>
@@ -485,8 +489,10 @@ function hiddenByState(id){
   if(st.s==="snoozed") return !!st.until && (parse(st.until) > TODAY());
   return false;
 }
+/* Calendar events and double-booking nudges stay off On Deck (Sean, Dec 14). They still show in their area. */
+const isCal = it => it.kind==="event"||it.kind==="meeting"||/^cal-|^nudge-double-/.test(it.id||"");
 function onDeck(it){
-  if(hiddenByState(it.id)) return false;
+  if(hiddenByState(it.id)||isCal(it)) return false;
   const due = it.due ? daysUntil(it.due) : null;
   if(due!==null && due<=1) return true;
   if(it.surface && daysUntil(it.surface)<=0) return true;
@@ -527,10 +533,16 @@ function listInto(el, items, emptyText){
 
 function renderChips(){
   const route = currentRoute();
-  const chips = [{k:"deck",name:"On Deck",glyph:"●",color:"var(--c-pink)",fg:"var(--c-finn)",n:S.items.filter(onDeck).length}]
+  const chips = [{k:"deck",name:"On Deck",glyph:"●",color:"var(--c-pink)",fg:"var(--c-finn)",n:S.items.filter(onDeck).length+deckGrants().length}]
     .concat(AREAS.map(a=>({...a,n:openItems(a.k).length})));
   document.getElementById("chips").innerHTML = chips.map(c=>
     `<a class="chip" href="#${c.k}" ${route===c.k?'aria-current="page"':''}><span class="sw" style="background:${c.color};color:${c.fg}">${c.glyph}</span>${esc(c.name)}<span class="n">${c.n}</span></a>`).join("");
+}
+/* Practice grants worth applying for: fit 7+ (or pinned), still open (prospect or drafting), deadline today through 45 days out. Jobs stay on the Jobs tab. */
+function deckGrants(){
+  return (S.opps||[]).filter(o=>o.track!==2&&o.type!=="job"&&((+o.fit||0)>=7||(S.pipeline[o.id]||{}).pin)&&["prospect","drafting"].includes(stageOf(o)))
+    .filter(o=>{ const n=o.deadline?daysUntil(o.deadline):null; return n!==null&&n>=0&&n<=45; })
+    .sort((a,b)=>(a.deadline||"").localeCompare(b.deadline||""));
 }
 function renderDeck(){
   const deck = S.items.filter(onDeck).sort(byDate);
@@ -543,6 +555,9 @@ function renderDeck(){
       <div class="bar-a" style="background:${a.color}"></div>
       ${top.length? top.map(it=>`<div class="mini"><span>${esc(it.title)}</span><span class="d">${esc(whenLabel(it.due||it.surface))}</span></div>`).join("") : `<div class="mini" style="color:var(--muted)"><span>All clear</span></div>`}
     </a>`;}).join("");
+  const g=deckGrants(), gs=document.getElementById("grants-sec"); gs.hidden=!g.length;
+  document.getElementById("grants-n").textContent=g.length?g.length+" due in the next 45 days, fit 7+ or pinned":"";
+  document.getElementById("deck-grants").innerHTML=g.map(oppRow).join("");
   const w = S.waiting.filter(x=>!hiddenByState(x.id)).sort((a,b)=>(a.sent||"").localeCompare(b.sent||""))
     .map(x=>({id:x.id,area:x.area,kind:"followup",title:x.title||("Waiting on "+(x.who||"a reply")),who:x.who,
       note:[x.sent?`sent ${Math.abs(daysUntil(x.sent))}d ago`:"",x.what||""].filter(Boolean).join(" · "),src:x.url?{url:x.url,label:"Thread"}:null}));
@@ -1700,7 +1715,7 @@ document.addEventListener("click", e=>{
   const st=e.target.closest("[data-stage]"); if(st){ const id=st.closest("[data-opp]").dataset.opp, o=S.opps.find(x=>x.id===id);
     dbWrite("pipeline/"+id,{stage:st.dataset.stage,ts:Date.now(),title:o?o.title:""},o?o.title:"",true).then(ok=>ok&&toast("Moved to "+st.textContent)); return; }
   const ws=e.target.closest("[data-whysave]"); if(ws){ const id=ws.dataset.whysave, inp=document.querySelector(`[data-whyin="${CSS.escape(id)}"]`), v=inp&&inp.value.trim(); if(!v) return; dbWrite("pipeline/"+id,{why:{tags:[],note:v},ts:Date.now()},"reason",true).then(ok=>ok&&toast("Saved. Future scans will skip things like this.")); return; }
-  const f7=e.target.closest("[data-fit7]"); if(f7){ fit7=!fit7; try{ localStorage.setItem("cc-fit7",fit7?"1":"0"); }catch(_){} renderPipeline(); renderApps(); return; }
+  const f7=e.target.closest("[data-fit7]"); if(f7){ fit7=!fit7; try{ localStorage.setItem("cc-fit7",fit7?"1":"0"); }catch(_){} renderPipeline(); return; }
   const as=e.target.closest("[data-appstage]"); if(as){ const rec=as.closest("[data-app]").dataset.app, r=(S.funding||[]).find(x=>x.id===rec); if(!r) return;
     return airtableUpdate(T.funding,rec,{[F.f.stage]:as.dataset.appstage},{[F.f.stage]:selName(cell(r,F.f.stage))||null},cell(r,F.f.opp)||"application","Moved to "+as.textContent); }
   const ap=e.target.closest("[data-apppin]"); if(ap){ const rec=ap.closest("[data-app]").dataset.app, cur=S.pipeline["at-"+rec]||{}, r=(S.funding||[]).find(x=>x.id===rec);
