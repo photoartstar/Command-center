@@ -1544,11 +1544,20 @@ function wireTabs(id){
 
 let toastT; function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2800); }
 let QUEUE=Promise.resolve();
-function enqueue(fn){ const p=QUEUE.then(fn,fn); QUEUE=p.catch(()=>{}); return p; }
+/* Writes run in order, but a slow one never holds the line for more than 8 seconds. */
+function enqueue(fn){ const p=QUEUE.then(fn,fn); QUEUE=Promise.race([p.catch(()=>{}),new Promise(r=>setTimeout(r,8000))]); return p; }
 const clean = o => { if(!o) return null; const c={...o}; delete c.id; return c; };
 async function pushUndo(entry){
   await db.collection("undo").doc().set({...entry, ts:Date.now()});
-  const cut=Date.now()-7*864e5; for(const u of S.undo.filter((u,i)=>i>=150||(u.ts||0)<cut)){ try{ await db.doc("undo/"+u.id).delete(); }catch(_){} }
+  trimUndo();
+}
+/* Old undo entries are trimmed in the background, a few at a time, so they never hold up the next tap. */
+let trimming=false;
+function trimUndo(){
+  if(trimming||!db) return; const cut=Date.now()-7*864e5;
+  const old=S.undo.filter((u,i)=>i>=150||(u.ts||0)<cut).slice(0,10); if(!old.length) return;
+  trimming=true;
+  setTimeout(async()=>{ for(const u of old){ try{ await db.doc("undo/"+u.id).delete(); }catch(_){} } trimming=false; },1500);
 }
 function currentDoc(col,id){ return ({state:S.state[id],pipeline:S.pipeline[id],sort:S.sort[id]})[col] || (S[col]&&Array.isArray(S[col])?S[col].find(x=>x.id===id):null); }
 function dbWrite(path, data, label, merge, quiet){
