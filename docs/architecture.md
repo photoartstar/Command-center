@@ -14,7 +14,7 @@ Sean moved QAM to its own tracker (QAM Studio, https://claude.ai/artifact/N1QX7x
 - The health row shows Gmail, NYU mail, Brightspace, Calendar and Instagram.
 - Scans: see scans/command-center-scan.md (Drive copy 1yamaEhs7Pvva5lP0YFtd7i3aNZ7dvv1f) and scans/browser-pass.md. No scan reads Airtable or Zoho. The browser pass still logs QAM history from NYU mail to the QAM Studio backup sheet, because Studio cannot read NYU mail.
 - What was open at the move: docs/handoff-qam-and-finances-2026-12-14.md.
-- On Deck (Dec 14): calendar events, meetings and double-booking nudges never show there (they stay in their area). A "Grants to apply for" section lists practice opportunities with fit 7+ or a pin, still open, due in the next 45 days. Jobs stay on the Jobs tab.
+- On Deck (Dec 14): calendar events, meetings and double-booking nudges never show there (they stay in their area). A "Grants and jobs to apply for" section lists practice opportunities and jobs with fit 7+ or a pin, still open, due in the next 45 days.
 
 ## Three pieces
 

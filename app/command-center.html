@@ -320,7 +320,7 @@ details.why .mine{font-style:italic}
         <div class="panel" id="deck-list"></div>
       </div>
       <div class="sec" id="grants-sec" hidden>
-        <div class="sec-h"><h2>Grants to apply for</h2><span class="meta" id="grants-n"></span></div>
+        <div class="sec-h"><h2>Grants and jobs to apply for</h2><span class="meta" id="grants-n"></span></div>
         <div class="panel" id="deck-grants"></div>
       </div>
       <div class="sec" id="asks-sec" hidden>
@@ -538,9 +538,9 @@ function renderChips(){
   document.getElementById("chips").innerHTML = chips.map(c=>
     `<a class="chip" href="#${c.k}" ${route===c.k?'aria-current="page"':''}><span class="sw" style="background:${c.color};color:${c.fg}">${c.glyph}</span>${esc(c.name)}<span class="n">${c.n}</span></a>`).join("");
 }
-/* Practice grants worth applying for: fit 7+ (or pinned), still open (prospect or drafting), deadline today through 45 days out. Jobs stay on the Jobs tab. */
+/* Practice grants and jobs worth applying for: fit 7+ (or pinned), still open (prospect or drafting), deadline today through 45 days out. */
 function deckGrants(){
-  return (S.opps||[]).filter(o=>o.track!==2&&o.type!=="job"&&((+o.fit||0)>=7||(S.pipeline[o.id]||{}).pin)&&["prospect","drafting"].includes(stageOf(o)))
+  return (S.opps||[]).filter(o=>o.track!==2&&((+o.fit||0)>=7||(S.pipeline[o.id]||{}).pin)&&["prospect","drafting"].includes(stageOf(o)))
     .filter(o=>{ const n=o.deadline?daysUntil(o.deadline):null; return n!==null&&n>=0&&n<=45; })
     .sort((a,b)=>(a.deadline||"").localeCompare(b.deadline||""));
 }
