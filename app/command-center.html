@@ -68,6 +68,10 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .empty svg{width:20px;height:20px;flex:none}
 .sub-h{font:500 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 4px;border-top:1px solid var(--line)}
 .sub-h:first-child{border-top:none}
+.sub-h.big{font:800 13px var(--f-mono);color:var(--ink);padding:14px 14px 6px}
+.sub-h.applied{background:var(--good-soft);color:var(--ink);border-top:2px solid var(--good)}
+.row.is-applied{background:color-mix(in srgb,var(--good-soft) 45%,transparent);box-shadow:inset 4px 0 0 var(--good)}
+.row.is-applied .ico{background:var(--good);color:var(--bg)}
 
 .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
 .row:first-child,.sub-h+.row{border-top:none}
@@ -764,7 +768,7 @@ function oppRow(o){
   const st=stageOf(o), pin=(S.pipeline[o.id]||{}).pin;
   const facts=[o.funder,o.amount,o.deadline?("deadline "+o.deadline):null,o.url].filter(Boolean).join(" · ");
   const apply=NEW_CHAT+encodeURIComponent(`Apply: ${o.title}\n\n${facts}\n\n${o.note||""}`);
-  return `<div class="row a-practice" data-opp="${esc(o.id)}"><div class="ico">${o.type==="job"?SVG.job:SVG.grant}</div>
+  return `<div class="row a-practice${st==="submitted"?" is-applied":""}" data-opp="${esc(o.id)}"><div class="ico">${o.type==="job"?SVG.job:SVG.grant}</div>
     <div class="txt"><div class="t"><button class="pin ${pin?"on":""}" type="button" data-pin="1" aria-label="Must apply this year" title="Must apply this year">📌</button>${esc(o.title)}${fitChip(o.fit)}</div>
       <div class="s">${esc(o.funder||"")}${o.amount?" · "+esc(o.amount):""}${safeUrl(o.url)?` · <a href="${esc(o.url)}" target="_blank" rel="noopener">open ↗</a>`:""}</div>${whyHTML(o.note,(S.pipeline[o.id]||{}).why)}</div>
     ${oppWhen(o.deadline,st)}
@@ -778,8 +782,8 @@ function renderPipeline(){
     const active=list.filter(o=>["prospect","drafting"].includes(stageOf(o))).sort(sortP);
     const applied=list.filter(o=>stageOf(o)==="submitted").sort(sortP);
     const rest=list.filter(o=>["won","passed","later"].includes(stageOf(o)));
-    return (active.length?`<div class="sub-h">Open · ${active.length}</div>`+active.map(oppRow).join(""):"")
-      +(applied.length?`<div class="sub-h">Applied, waiting · ${applied.length}</div>`+applied.map(oppRow).join(""):"")
+    return (active.length?`<div class="sub-h big">Open · ${active.length}</div>`+active.map(oppRow).join(""):"")
+      +(applied.length?`<div class="sub-h big applied">✓ Applied, waiting · ${applied.length}</div>`+applied.map(oppRow).join(""):"")
       +(rest.length?`<div class="note">${rest.filter(o=>stageOf(o)==="won").length} awarded, ${rest.filter(o=>stageOf(o)==="passed").length} not a fit, ${rest.filter(o=>stageOf(o)==="later").length} next year.</div>`:"");
   };
   const own=S.opps.filter(o=>o.track!==2).filter(o=>!fit7||(+o.fit||0)>=7||(S.pipeline[o.id]||{}).pin||stageOf(o)!=="prospect");
