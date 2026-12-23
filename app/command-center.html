@@ -376,7 +376,7 @@ details.why .mine{font-style:italic}
       <div class="sec" data-pane="nudges" hidden><div class="panel" id="p-nudges"></div></div>
       <div class="sec" data-pane="brief" hidden><div class="panel" id="p-brief"></div></div>
       <div class="sec" data-pane="cv" hidden><div class="panel" id="p-cv"></div></div>
-      <div class="sec" data-pane="social" hidden><div class="panel" id="p-social"></div></div>
+      <div class="sec" data-pane="social" hidden><div id="p-ig" style="margin-bottom:12px"></div><div class="panel" id="p-social"></div></div>
     </section>
 
     <section class="view" data-route="teaching" hidden>
@@ -798,10 +798,27 @@ function renderPipeline(){
   document.getElementById("p-pipe").innerHTML=tog+build(own.filter(o=>o.type!=="job"),"No practice opportunities yet. They arrive with the morning funding scan.");
   document.getElementById("p-jobs").innerHTML=tog+build(own.filter(o=>o.type==="job"),"No jobs pass the filter yet: major institutions, big roles, the listed cities.");
 }
+/* Weekly @photoartstar snapshot from Metricool (Sean, Dec 23). A weekly task writes meta/igweekly (meta/instagram belongs to the browser pass). */
+function renderIg(){
+  const el=document.getElementById("p-ig"); if(!el) return; const g=S.ig;
+  if(!g){ el.innerHTML=`<div class="panel"><div class="empty">${SVG.calm}<span>The weekly Instagram snapshot arrives Sunday night.</span></div></div>`; return; }
+  const n=v=>v==null||v===""?"·":Number(v).toLocaleString(), sg=v=>v==null?"":(v>0?"+":"")+Number(v).toLocaleString();
+  const lp=g.lastPost||{};
+  el.innerHTML=`<div class="sub-h big" style="border:0;padding-left:0">@photoartstar this week${g.weekOf?" · "+esc(g.weekOf):""}</div>
+  <div class="tiles">
+    <div class="tile"><span class="k">Followers</span><span class="v">${n(g.followers)}</span><span class="x">${esc(sg(g.followersChange))} this week${g.toTenK>0?" · "+n(g.toTenK)+" to 10,000":""}</span></div>
+    <div class="tile"><span class="k">People reached</span><span class="v">${n(g.reach)}</span><span class="x">last 7 days${g.reachPrev!=null?" · "+n(g.reachPrev)+" the week before":""}</span></div>
+    <div class="tile"><span class="k">Posted</span><span class="v">${n(g.posts)}</span><span class="x">${esc(g.postsDetail||"feed posts, reels and stories")}</span></div>
+    <div class="tile"><span class="k">Accounts engaged</span><span class="v">${n(g.engaged)}</span><span class="x">last 7 days</span></div>
+  </div>
+  ${lp.date?`<div class="panel" style="margin-top:10px"><div class="row a-practice"><div class="ico">${SVG.star}</div><div class="txt"><div class="t">Last feed post · ${esc(longDate(lp.date))}</div><div class="s">${esc((lp.caption||"").slice(0,110))}${(lp.caption||"").length>110?"…":""}</div><div class="s">${n(lp.reach)} reached · ${n(lp.likes)} likes · ${n(lp.comments)} comments · ${n(lp.saves)} saves${safeUrl(lp.url)?` · <a href="${esc(lp.url)}" target="_blank" rel="noopener">open ↗</a>`:""}</div></div><span></span></div></div>`:""}
+  ${g.note?`<div class="note">${esc(g.note)}</div>`:""}`;
+}
 function renderPracticeLists(){
   const open=openItems("practice");
   listInto(document.getElementById("p-nudges"), open.filter(i=>i.kind!=="social"), "Nothing slipping.");
   listInto(document.getElementById("p-social"), open.filter(i=>i.kind==="social"), "No @photoartstar nudges.");
+  renderIg();
   const el=document.getElementById("p-cv"), list=S.cv.filter(c=>c.status==="proposed"), done=S.cv.filter(c=>c.status==="approved"&&!c.applied);
   el.innerHTML=(list.length?list.map(c=>`<div class="row a-practice" data-cv="${esc(c.id)}"><div class="ico">${SVG.doc}</div><div class="txt"><div class="t">${esc(c.line)}</div><div class="s">${esc(c.section)}${c.evidence?" · "+esc(c.evidence):""}</div></div><span></span>
       <div class="acts"><button class="act ok go" type="button" data-cvdo="approved">${SVG.check}Add to CV</button><button class="act" type="button" data-cvifo="1">${SVG.doc}Interfolio instead</button><button class="act no" type="button" data-cvdo="declined">${SVG.x}Not CV-worthy</button></div></div>`).join("")
@@ -1922,7 +1939,7 @@ function subDoc(path,key){ db.doc(path).onSnapshot(d=>{ S[key]=d.exists?d.data()
     ["items","state","timeline","goals","cv","briefs","thursday","opps","pipeline","waiting","interfolio","classes","reimb"].forEach(k=>sub(k,k));
     sub("sort","sort"); sub("charges","chlook"); sub("automatch","automatch"); sub("expected","expected"); sub("followups","followups"); sub("claims","claims"); sub("asks","asks"); sub("feedback","feedback"); sub("invpay","invpay");
     sub("undo","undo",{order:"ts",dir:"desc",limit:150});
-    subDoc("meta/status","status"); subDoc("meta/config","config"); subDoc("meta/nyu","nyu"); subDoc("meta/teaching","teach"); subDoc("meta/cards","cards"); subDoc("meta/memorials","memorials"); subDoc("meta/lock","lock");
+    subDoc("meta/status","status"); subDoc("meta/config","config"); subDoc("meta/nyu","nyu"); subDoc("meta/teaching","teach"); subDoc("meta/cards","cards"); subDoc("meta/memorials","memorials"); subDoc("meta/lock","lock"); subDoc("meta/igweekly","ig");
   }
   if(dict){
     const mic=document.getElementById("tell-mic"), ta=document.getElementById("tell-text"); mic.hidden=false; let base="";
