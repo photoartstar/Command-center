@@ -386,15 +386,15 @@ details.why .mine{font-style:italic}
     <section class="view" data-route="teaching" hidden>
       <div class="ahead"><div class="big" style="background:var(--teach);color:var(--c-finn)">✎</div><div><h1>Teaching and NYU</h1><p id="weeks-left">·</p></div></div>
       <div class="panel" id="nyu-tl"></div>
-      <div class="panel" id="t-next" style="margin-top:12px"></div>
-      <div class="panel" id="t-week" style="margin-top:12px"></div>
       <div class="tabs" role="tablist" id="teach-tabs">
-        <button class="tab" role="tab" data-tab="open" aria-selected="true">Open items</button>
-        <button class="tab" role="tab" data-tab="memorials" aria-selected="false">Memorials class</button>
+        <button class="tab" role="tab" data-tab="digital" aria-selected="true">Digital</button>
+        <button class="tab" role="tab" data-tab="memorials" aria-selected="false">Memorials</button>
+        <button class="tab" role="tab" data-tab="open" aria-selected="false">Open items</button>
         <button class="tab" role="tab" data-tab="interfolio" aria-selected="false">Interfolio log</button>
       </div>
-      <div class="sec" data-pane="open"><div class="panel" id="teaching-items"></div></div>
-      <div class="sec" data-pane="memorials" hidden><div class="panel" id="memorials-plan"></div><div class="panel" id="memorials-items" style="margin-top:12px"></div></div>
+      <div class="sec" data-pane="digital"><div class="panel" id="t-digital"></div></div>
+      <div class="sec" data-pane="memorials" hidden><div class="panel" id="t-memorials" style="margin-bottom:12px"></div><div class="panel" id="memorials-plan"></div><div class="panel" id="memorials-items" style="margin-top:12px"></div></div>
+      <div class="sec" data-pane="open" hidden><div class="panel" id="teaching-items"></div></div>
       <div class="sec" data-pane="interfolio" hidden><div class="panel" id="interfolio"></div></div>
     </section>
 
@@ -855,22 +855,30 @@ function wkCard(c){
     ${c.src&&safeUrl(c.src.url)?`<a class="wks" href="${esc(c.src.url)}" target="_blank" rel="noopener">${esc(c.src.label||"Source")}</a>`:""}
   </div>`;
 }
-/* Next week in class, for each class Sean teaches (Sean, Dec 23). Scans write meta/teaching.nextWeek = {start, classes:[...]}. */
+/* Each class has its own tab, Digital and Memorials side by side, showing this week (while classes run) and next week (Sean, Dec 23).
+   Scans write meta/teaching.week and meta/teaching.nextWeek = {start, note, classes:[...]}. */
+const CLASS_TABS=[["digital",/digital/i,"t-digital"],["memorials",/memorial/i,"t-memorials"]];
 function renderNextWeek(t, marks){
-  const el=document.getElementById("t-next"); if(!el) return;
-  const nw=t&&t.nextWeek, cls=(nw&&nw.classes)||[], mon=ymd(addDays(TODAY(),(8-TODAY().getDay())%7||7));
-  const head=`<div class="sub-h big">Next week in class${nw&&nw.start?" · week of "+esc(longDate(nw.start)):""}</div>`;
-  if(cls.length&&nw.start&&daysUntil(nw.start)>-7){ el.innerHTML=head+`<div class="wkgrid">`+cls.map(wkCard).join("")+`</div>`; return; }
+  const nw=t&&t.nextWeek, wk=t&&t.week, mon=ymd(addDays(TODAY(),(8-TODAY().getDay())%7||7));
+  const nwOk=nw&&nw.start&&daysUntil(nw.start)>-7, wkOk=wk&&wk.start&&daysUntil(wk.start)>-7;
   const start=(marks||[]).find(m=>/classes begin|starts/i.test(m.label||"")&&m.date>=ymd(TODAY()));
-  const msg = nw&&nw.note ? nw.note
-    : start&&start.date>ymd(addDays(parse(mon),6)) ? `No class next week. ${start.label} ${longDate(start.date)}, in ${daysUntil(start.date)} days.${t&&t.nextClass?" First up: "+t.nextClass.name+", "+longDate(t.nextClass.date)+".":""}`
-    : "The plan for each class arrives with the morning pass.";
-  el.innerHTML=head+`<div class="empty">${SVG.calm}<span>${esc(msg)}</span></div>`+(t&&t.nextClass&&t.nextClass.plan&&!cls.length?`<div class="note">${esc(t.nextClass.plan)}</div>`:"");
+  const pick=(list,id,re)=>(list||[]).find(c=>c.id===id||re.test(c.name||""));
+  CLASS_TABS.forEach(([id,re,elId])=>{ const el=document.getElementById(elId); if(!el) return;
+    const now=wkOk&&pick(wk.classes,id,re), next=nwOk&&pick(nw.classes,id,re);
+    let h=`<div class="sub-h big">Next week${nwOk?" · week of "+esc(longDate(nw.start)):""}</div>`;
+    if(next) h+=`<div class="wkgrid">${wkCard(next)}</div>`;
+    else { const nc=t&&t.nextClass&&re.test(t.nextClass.name||"")?t.nextClass:null;
+      const msg = nwOk&&nw.note ? nw.note
+        : start&&start.date>ymd(addDays(parse(mon),6)) ? `No class next week. ${start.label} ${longDate(start.date)}, in ${daysUntil(start.date)} days.`+(nc?` First class: ${longDate(nc.date)}.`:"")
+        : "Next week's plan arrives with the morning pass.";
+      h+=`<div class="empty">${SVG.calm}<span>${esc(msg)}</span></div>`+(nc&&nc.plan?`<div class="note">${esc(nc.plan)}</div>`:""); }
+    if(now) h+=`<div class="sub-h big">This week</div><div class="wkgrid">${wkCard(now)}</div>`;
+    el.innerHTML=h; });
 }
 function renderWeek(t){
   const el=document.getElementById("t-week"), wk=t&&t.week, cls=(wk&&wk.classes)||[];
   const fresh=wk && daysUntil(wk.start)>-7;
-  el.hidden=!cls.length||!fresh; if(el.hidden) return;
+  if(!el) return; el.hidden=!cls.length||!fresh; if(el.hidden) return;
   el.innerHTML=`<div class="sub-h">This week in class</div><div class="wkgrid">`+cls.map(wkCard).join("")+`</div>`;
 }
 function renderMemorials(){
