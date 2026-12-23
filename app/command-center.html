@@ -1912,6 +1912,11 @@ function subDoc(path,key){ db.doc(path).onSnapshot(d=>{ S[key]=d.exists?d.data()
   ["prac-tabs","teach-tabs"].forEach(wireTabs);
   route(); renderAll();
   const c=window.claude; if(!c||!c.use){ renderSync(); return; }
+  /* Dock icon for the installed Mac app: Sean's Zaddy photo (Dec 23). Only the desktop app's window has app.dock. */
+  c.use("desktop").then(async d=>{ if(!d||!d.app||!d.app.dock) return;
+    try{ const b=await (await fetch("dock-icon.png")).blob();
+      const u=await new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(b); });
+      await d.app.dock.setIcon(u); }catch(_){} }).catch(()=>{});
   [db,mcp,sample,dict]=await Promise.all(["db","mcp","sample","dictation"].map(n=>c.use(n).catch(()=>null)));
   if(db){
     ["items","state","timeline","goals","cv","briefs","thursday","opps","pipeline","waiting","interfolio","classes","reimb"].forEach(k=>sub(k,k));
