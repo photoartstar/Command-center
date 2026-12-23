@@ -809,7 +809,7 @@ function renderPracticeLists(){
   listInto(document.getElementById("p-social"), open.filter(i=>i.kind==="social"), "No @photoartstar nudges.");
   const el=document.getElementById("p-cv"), list=S.cv.filter(c=>c.status==="proposed"), done=S.cv.filter(c=>c.status==="approved"&&!c.applied);
   el.innerHTML=(list.length?list.map(c=>`<div class="row a-practice" data-cv="${esc(c.id)}"><div class="ico">${SVG.doc}</div><div class="txt"><div class="t">${esc(c.line)}</div><div class="s">${esc(c.section)}${c.evidence?" · "+esc(c.evidence):""}</div></div><span></span>
-      <div class="acts"><button class="act ok go" type="button" data-cvdo="approved">${SVG.check}Add to CV</button><button class="act no" type="button" data-cvdo="declined">${SVG.x}Not CV-worthy</button></div></div>`).join("")
+      <div class="acts"><button class="act ok go" type="button" data-cvdo="approved">${SVG.check}Add to CV</button><button class="act" type="button" data-cvifo="1">${SVG.doc}Interfolio instead</button><button class="act no" type="button" data-cvdo="declined">${SVG.x}Not CV-worthy</button></div></div>`).join("")
     :`<div class="empty">${SVG.calm}<span>No CV suggestions waiting.</span></div>`)+(done.length?`<div class="note">${done.length} approved, waiting for the next pass to update the CV, its PDF, the website and the Art Practice Master.</div>`:"");
   const ifl=S.interfolio.filter(x=>x.status==="proposed");
   if(ifl.length) el.innerHTML+=`<div class="note" style="margin-top:12px">Interfolio suggestions (not for the CV)</div>`+ifl.map(x=>`<div class="row a-practice" data-ifo="${esc(x.id)}"><div class="ico">${SVG.doc}</div><div class="txt"><div class="t">${esc(x.line)}</div><div class="s">Interfolio${x.category?" · "+esc(x.category):""}${x.date?" · "+esc(x.date):""}${x.evidence?" · "+esc(x.evidence):""}</div></div><span></span>
@@ -1715,6 +1715,10 @@ document.addEventListener("click", e=>{
   const ms=e.target.closest("[data-ms]"); if(ms){ S.selMs=S.selMs===ms.dataset.ms?null:ms.dataset.ms; renderTimeline(); return; }
   const cvb=e.target.closest("[data-cvdo]"); if(cvb){ const id=cvb.closest("[data-cv]").dataset.cv, c=S.cv.find(x=>x.id===id), v=cvb.dataset.cvdo;
     dbWrite("cv/"+id,{status:v,decidedAt:Date.now()},c?c.line:"",true).then(ok=>ok&&toast(v==="approved"?"Approved. CV, PDF, website and Master update on the next pass.":"Marked not CV-worthy")); return; }
+  /* Not for the CV but worth logging: send a CV suggestion to the Interfolio list instead (Sean, Dec 23). */
+  const cvi=e.target.closest("[data-cvifo]"); if(cvi){ const id=cvi.closest("[data-cv]").dataset.cv, c=S.cv.find(x=>x.id===id)||{};
+    dbWrite("interfolio/cv-"+id,{line:c.line||"",category:c.section||"",date:c.date||"",evidence:c.evidence||"",status:"approved",from:"cv",decidedAt:Date.now()},c.line||"",false)
+      .then(ok=>ok&&dbWrite("cv/"+id,{status:"interfolio",decidedAt:Date.now()},c.line||"",true)).then(ok=>ok&&toast("Logged for Interfolio, not the CV")); return; }
   const ifb=e.target.closest("[data-ifodo]"); if(ifb){ const id=ifb.closest("[data-ifo]").dataset.ifo, x=S.interfolio.find(y=>y.id===id), v=ifb.dataset.ifodo;
     dbWrite("interfolio/"+id,{status:v,decidedAt:Date.now()},x?x.line:"",true).then(ok=>ok&&toast(v==="approved"?"Logged for Interfolio":"Skipped")); return; }
   const sb=e.target.closest("[data-social]"); if(sb){ const rec=sb.closest("[data-rec]").dataset.rec, r=(S.social||[]).find(x=>x.id===rec); if(!r) return;
