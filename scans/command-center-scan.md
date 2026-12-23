@@ -38,6 +38,15 @@ Finish every run by updating `meta/status` with `{lastScan: <epoch ms>, failed: 
 
 ---
 
+## Auto check-off (Sean, Dec 23 2026)
+
+"If something is passed or I responded to an email please check it off for me." Every fast scan, before adding anything, goes through open items:
+- Replied: for gm- items, read the Gmail thread. If Sean sent the newest message after the item was raised, write state done with by "auto-replied". If someone wrote back with a new question, keep it open and update it. Waiting and followup items close (by "auto-answered") when the other person replies.
+- Passed: events, meetings and double-booking nudges dated before today, and one-time things whose date is over (an opening, an RSVP, a talk), close with by "auto-passed". Overdue work that still has to be done (letters, renewals, payments, grading, applications) stays open.
+- The end summary lists what was checked off, so Sean can Undo or reopen it.
+- nyu- items: the browser pass checks NYU mail threads the same way.
+- The page also hides calendar events and meetings once their day has passed, even before a scan runs.
+
 ## Fast scan
 
 1. **Gmail (sean@seanfader.com).** Last 3 days of received mail, skipping promotions and social. Read candidate threads with get_thread (previews omit the newest messages). Keep real asks of Sean about his personal life, art practice or NYU teaching; skip QAM and money (bills, invoices, reimbursements, banking). If the latest message is from Sean, he answered: skip. Apply the surfacing rules. Also catch meetings agreed over email that are not on the calendar yet (make an `event` item, note "not on your calendar").

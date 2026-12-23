@@ -24,3 +24,8 @@ HARD RULES: list the `state` collection first and never create or re-surface any
 3. Instagram (morning run only). Open instagram.com in Chrome. For @photoartstar: note posts published since the last run and whether the morning-after-an-opening nudge items (kind "social", area "practice") are now done; if Sean posted about that event, set that item's state to done. Once a month (first run of the month), open Insights (Professional dashboard) for @photoartstar if Sean is signed in to it, and write meta/instagram = {accounts: [{handle, followers, reach30d, topPosts: [short strings], checked}]}. @queeramericanmemorials is no longer tracked here.
 4. Health: read meta/status and merge sources.nyu = {ts, ok, err?}, sources.brightspace = {ts, ok, err?} and, on the Instagram run, sources.meta = {ts, ok, err?}. Remove "Brightspace" from failed once it was read. A sign-in page means err "login expired". Keep the other sources.
 5. End with meta/lock cleared and a short summary (date, items added, anything Sean must look at). Add a SESSION LOG block (date, DECISIONS, SENT, NEXT; under 150 words) only when step 1b logged QAM rows.
+
+
+## Addition, Dec 23 2026 (needs Sean's approval on his computer)
+
+Add to step 1: for each open item whose id starts with nyu-, open that NYU mail thread. If Sean sent the newest message after the item was raised, write state/<id> = {s: "done", by: "auto-replied", ts, title, area, kind}. If the other person wrote back with a new question, keep it open and update it.
