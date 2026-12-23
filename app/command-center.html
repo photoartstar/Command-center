@@ -358,10 +358,6 @@ details.why .mine{font-style:italic}
           </form>
         </div>
       </div>
-      <div class="sec">
-        <div class="sec-h"><h2>Areas</h2></div>
-        <div class="areas" id="area-cards"></div>
-      </div>
     </section>
 
     <section class="view" data-route="practice" hidden>
@@ -559,7 +555,7 @@ function renderDeck(){
   const deck = S.items.filter(onDeck).sort(byDate);
   document.getElementById("deck-n").textContent = deck.length ? deck.length+" on deck" : "";
   listInto(document.getElementById("deck-list"), deck, S.loaded.items ? "Nothing needs you right now." : "Loading…");
-  document.getElementById("area-cards").innerHTML = AREAS.map(a=>{
+  const ac=document.getElementById("area-cards"); if(ac) ac.innerHTML = AREAS.map(a=>{
     const open = openItems(a.k), top = open.slice(0,5);
     return `<a class="acard" href="#${a.k}">
       <div class="acard-h"><span class="sq" style="background:${a.color};color:${a.fg}">${a.glyph}</span><b>${esc(a.name)}</b><span class="n">${open.length}</span></div>
