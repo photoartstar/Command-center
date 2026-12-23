@@ -386,8 +386,8 @@ details.why .mine{font-style:italic}
     <section class="view" data-route="teaching" hidden>
       <div class="ahead"><div class="big" style="background:var(--teach);color:var(--c-finn)">✎</div><div><h1>Teaching and NYU</h1><p id="weeks-left">·</p></div></div>
       <div class="panel" id="nyu-tl"></div>
-      <div class="tiles" id="t-tiles"></div>
-      <div class="panel" id="t-week"></div>
+      <div class="panel" id="t-next" style="margin-top:12px"></div>
+      <div class="panel" id="t-week" style="margin-top:12px"></div>
       <div class="tabs" role="tablist" id="teach-tabs">
         <button class="tab" role="tab" data-tab="open" aria-selected="true">Open items</button>
         <button class="tab" role="tab" data-tab="memorials" aria-selected="false">Memorials class</button>
@@ -836,30 +836,42 @@ function renderTeaching(){
   const emails=open.filter(i=>i.kind==="email"||i.kind==="request");
   const grading=open.filter(i=>i.kind==="deadline"||i.kind==="grading");
   const nextMark=marks.find(m=>m.date>=td);
-  document.getElementById("t-tiles").innerHTML=`
-    <div class="tile"><span class="k">Next class</span><span class="v" style="font-size:19px">${esc(t.nextClass?t.nextClass.name:"·")}</span><span class="x">${esc(t.nextClass?(longDate(t.nextClass.date)+(t.nextClass.plan?" · "+t.nextClass.plan:"")):"Plan arrives with the teaching pass")}</span></div>
-    <div class="tile"><span class="k">Meetings this week</span><span class="v">${meetings.length}</span><span class="x">${esc(meetings.slice(0,2).map(m=>m.title).join(", ")||"None")}</span></div>
-    <div class="tile"><span class="k">Student emails</span><span class="v ${emails.length?"bad":""}">${emails.length}</span><span class="x">waiting on you</span></div>
-    <div class="tile"><span class="k">Grading due</span><span class="v ${grading.length?"bad":""}">${grading.length}</span><span class="x">${esc(grading[0]?grading[0].title:"Nothing due")}</span></div>
-    <div class="tile"><span class="k">Next NYU date</span><span class="v" style="font-size:19px">${esc(nextMark?whenLabel(nextMark.date):"·")}</span><span class="x">${esc(nextMark?nextMark.label:"")}</span></div>`;
+  /* Tiles for student emails, meetings and the next NYU date are gone (Sean, Dec 23: inbox zero, lives in his calendar). Next week in class leads instead. */
+  renderNextWeek(t, marks);
   listInto(document.getElementById("teaching-items"), open.filter(i=>i.course!=="memorials"), "Nothing open for teaching.");
   renderMemorials();
   listInto(document.getElementById("memorials-items"), open.filter(i=>i.course==="memorials"), "No open to-dos for the Memorials class.");
   renderWeek(t); renderInterfolio(); /* Attendance moved to Sean's own attendance app (Dec 23). */
 }
-function renderWeek(t){
-  const el=document.getElementById("t-week"), wk=t&&t.week, cls=(wk&&wk.classes)||[];
-  const fresh=wk && daysUntil(wk.start)>-7;
-  if(!cls.length||!fresh){ el.innerHTML=`<div class="sub-h">This week in class</div><div class="empty">${SVG.calm}<span>The plan for each class arrives with the Monday morning pass.</span></div>`; return; }
-  el.innerHTML=`<div class="sub-h">This week in class</div><div class="wkgrid">`+cls.map(c=>`<div class="wkc">
-    <div class="wkh"><b>${esc(c.name)}</b><span class="s">${esc(whenLabel(c.date))}${c.time?" · "+esc(c.time):""}${c.room?" · "+esc(c.room):""}${c.week?" · "+esc(c.week):""}</span></div>
+function wkCard(c){
+  return `<div class="wkc">
+    <div class="wkh"><b>${esc(c.name)}</b><span class="s">${esc(c.date?whenLabel(c.date):"")}${c.time?" · "+esc(c.time):""}${c.room?" · "+esc(c.room):""}${c.week?" · "+esc(c.week):""}</span></div>
     <div class="wkt">${esc(c.title||"")}</div>
     <ul>${(c.plan||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     ${(c.due||[]).length?`<div class="wkl">Due from students</div><ul>${c.due.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${(c.homework||[]).length?`<div class="wkl">Homework you assign</div><ul>${c.homework.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${(c.bring||[]).length?`<div class="wkl">Bring</div><ul>${c.bring.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     ${c.flag?`<div class="wkf">${esc(c.flag)}</div>`:""}
-    ${c.src&&c.src.url?`<a class="wks" href="${esc(c.src.url)}" target="_blank" rel="noopener">${esc(c.src.label||"Source")}</a>`:""}
-  </div>`).join("")+`</div>`;
+    ${c.src&&safeUrl(c.src.url)?`<a class="wks" href="${esc(c.src.url)}" target="_blank" rel="noopener">${esc(c.src.label||"Source")}</a>`:""}
+  </div>`;
+}
+/* Next week in class, for each class Sean teaches (Sean, Dec 23). Scans write meta/teaching.nextWeek = {start, classes:[...]}. */
+function renderNextWeek(t, marks){
+  const el=document.getElementById("t-next"); if(!el) return;
+  const nw=t&&t.nextWeek, cls=(nw&&nw.classes)||[], mon=ymd(addDays(TODAY(),(8-TODAY().getDay())%7||7));
+  const head=`<div class="sub-h big">Next week in class${nw&&nw.start?" · week of "+esc(longDate(nw.start)):""}</div>`;
+  if(cls.length&&nw.start&&daysUntil(nw.start)>-7){ el.innerHTML=head+`<div class="wkgrid">`+cls.map(wkCard).join("")+`</div>`; return; }
+  const start=(marks||[]).find(m=>/classes begin|starts/i.test(m.label||"")&&m.date>=ymd(TODAY()));
+  const msg = nw&&nw.note ? nw.note
+    : start&&start.date>ymd(addDays(parse(mon),6)) ? `No class next week. ${start.label} ${longDate(start.date)}, in ${daysUntil(start.date)} days.${t&&t.nextClass?" First up: "+t.nextClass.name+", "+longDate(t.nextClass.date)+".":""}`
+    : "The plan for each class arrives with the morning pass.";
+  el.innerHTML=head+`<div class="empty">${SVG.calm}<span>${esc(msg)}</span></div>`+(t&&t.nextClass&&t.nextClass.plan&&!cls.length?`<div class="note">${esc(t.nextClass.plan)}</div>`:"");
+}
+function renderWeek(t){
+  const el=document.getElementById("t-week"), wk=t&&t.week, cls=(wk&&wk.classes)||[];
+  const fresh=wk && daysUntil(wk.start)>-7;
+  el.hidden=!cls.length||!fresh; if(el.hidden) return;
+  el.innerHTML=`<div class="sub-h">This week in class</div><div class="wkgrid">`+cls.map(wkCard).join("")+`</div>`;
 }
 function renderMemorials(){
   const m=S.memorials||{}, el=document.getElementById("memorials-plan"), w=m.week||null;

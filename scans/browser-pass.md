@@ -29,3 +29,5 @@ HARD RULES: list the `state` collection first and never create or re-surface any
 ## Addition, Dec 23 2026 (needs Sean's approval on his computer)
 
 Add to step 1: for each open item whose id starts with nyu-, open that NYU mail thread. If Sean sent the newest message after the item was raised, write state/<id> = {s: "done", by: "auto-replied", ts, title, area, kind}. If the other person wrote back with a new question, keep it open and update it.
+
+Also add to the Brightspace step: write the Digital entry for next week into meta/teaching.nextWeek.classes (same shape as week.classes: name, date, time, room, week, title, plan, due, homework, bring, src), with nextWeek.start = Monday of next week. Keep any Memorials entry the morning scan wrote.
